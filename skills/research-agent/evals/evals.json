@@ -1,0 +1,38 @@
+{
+  "skill_name": "research-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Search for the latest BeeAI framework release notes",
+      "expected_output": "Summary of recent BeeAI changes with version numbers",
+      "expectations": [
+        "Agent uses ThinkTool before searching",
+        "Agent calls a search tool (DuckDuckGo or Brave)",
+        "Response includes version numbers or dates",
+        "Response cites at least one source"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Verify whether IBM granite3.3 supports tool calling when run via Ollama",
+      "expected_output": "A factual yes/no with supporting evidence",
+      "expectations": [
+        "Agent searches for granite3.3 Ollama tool calling",
+        "Response states a clear yes or no",
+        "Response references official docs or community sources",
+        "Agent uses verify_claim or equivalent reasoning"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Extract the key findings about serverless costs from this text: 'AWS Lambda costs dropped 15% in Q3 due to Graviton3 adoption. Cold starts reduced by 40% with SnapStart. However, Step Functions pricing increased 5% for express workflows.'",
+      "expected_output": "Structured list of cost-related facts from the text",
+      "expectations": [
+        "Response mentions Lambda cost drop of 15%",
+        "Response mentions cold start 40% reduction",
+        "Response mentions Step Functions 5% increase",
+        "Facts are presented in a structured format"
+      ]
+    }
+  ]
+}

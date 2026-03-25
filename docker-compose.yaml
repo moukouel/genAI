@@ -1,0 +1,25 @@
+# Arize Phoenix — local OpenTelemetry collector + trace viewer
+# Provides a web UI at http://localhost:6006 to visualize agent traces.
+#
+# Usage:
+#   docker compose up -d        # Start Phoenix
+#   OTEL_ENABLED=true python main.py   # Run with tracing
+#   open http://localhost:6006  # View traces
+#   docker compose down         # Stop Phoenix
+
+services:
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    container_name: beeai-phoenix
+    ports:
+      - "6006:6006"   # Web UI
+      - "4317:4317"   # OTLP gRPC
+      - "4318:4318"   # OTLP HTTP
+    environment:
+      - PHOENIX_WORKING_DIR=/data
+    volumes:
+      - phoenix-data:/data
+    restart: unless-stopped
+
+volumes:
+  phoenix-data:

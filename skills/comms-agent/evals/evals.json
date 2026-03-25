@@ -1,0 +1,40 @@
+{
+  "skill_name": "comms-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Draft a follow-up email to sarah@acme.com about the Q3 proposal we sent last week. We need a decision by Friday.",
+      "expected_output": "Professional follow-up email with clear deadline",
+      "expectations": [
+        "Agent uses ThinkTool to plan communication approach",
+        "Email has a subject line",
+        "Email addresses sarah@acme.com as recipient",
+        "Email mentions Q3 proposal",
+        "Email includes Friday deadline",
+        "Email has a clear call-to-action"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Compose a Slack update for #engineering about the v2.1 deployment completing successfully with zero downtime",
+      "expected_output": "Formatted Slack message with deployment details",
+      "expectations": [
+        "Message targets #engineering channel",
+        "Message mentions v2.1 deployment",
+        "Message mentions zero downtime",
+        "Message uses appropriate formatting for Slack"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Schedule a 45-minute architecture review with the platform team next Tuesday afternoon",
+      "expected_output": "Meeting proposal with time slots",
+      "expectations": [
+        "Agent identifies this as a scheduling task",
+        "Response includes meeting title",
+        "Response mentions 45-minute duration",
+        "Response targets Tuesday afternoon"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "skill_name": "code-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review this Python code for security issues:\ndef login(username, password):\n    query = f\"SELECT * FROM users WHERE name='{username}' AND pass='{password}'\"\n    return db.execute(query)",
+      "expected_output": "Identifies SQL injection vulnerability",
+      "expectations": [
+        "Response identifies SQL injection as CRITICAL",
+        "Response suggests parameterized queries as fix",
+        "Response mentions input sanitization",
+        "Response is structured with severity levels"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Triage this issue: Title: 'App crashes on login after v2.3 update' Body: 'Getting a NullPointerException when clicking the login button. Started after the v2.3 release. Affects all Android users. Stack trace attached.'",
+      "expected_output": "JSON classification with high priority",
+      "expectations": [
+        "Priority is P1 or P2 (crash affecting all users)",
+        "Suggested labels include 'bug' and 'regression'",
+        "Component relates to authentication or login",
+        "Response includes structured JSON"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Generate a Python function that validates email addresses using regex, with proper error handling and type hints",
+      "expected_output": "Working Python function with docstring and tests",
+      "expectations": [
+        "Generated code includes type hints",
+        "Generated code includes a docstring",
+        "Generated code includes error handling",
+        "Generated code includes a regex pattern for email"
+      ]
+    }
+  ]
+}

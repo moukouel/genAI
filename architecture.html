@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: #08080e;
+    color: #e0e0e8;
+    min-height: 100vh;
+    padding: 32px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .header h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #f7c948;
+    letter-spacing: -0.5px;
+  }
+
+  .header p {
+    font-family: 'JetBrains Mono', monospace;
+    color: #555570;
+    margin-top: 6px;
+    font-size: 12px;
+  }
+
+  .arch { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+  /* ── User input ── */
+  .user-input {
+    background: #0d0d18;
+    border: 1px solid #ffffff14;
+    border-radius: 10px;
+    padding: 12px 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .user-input .icon { font-size: 18px; }
+  .user-input .label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #aaaacc; }
+  .user-input .sub { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #444460; margin-top: 2px; }
+
+  /* ── Security middleware band ── */
+  .sec-band {
+    background: linear-gradient(135deg, #0e0b18, #130f1f);
+    border: 1px solid #8b5cf640;
+    border-radius: 14px;
+    padding: 18px 24px;
+    position: relative;
+  }
+  .sec-band::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #8b5cf6, #c471ed, #8b5cf6);
+    border-radius: 14px 14px 0 0;
+  }
+  .sec-band .sec-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .sec-band .sec-lab {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: #8b5cf6;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  .sec-band .sec-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #c4b5fd;
+  }
+  .owasp-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: #8b5cf612;
+    border: 1px solid #8b5cf640;
+    color: #a78bfa;
+  }
+  .guards-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+  .guard {
+    background: #ffffff04;
+    border: 1px solid #8b5cf620;
+    border-radius: 8px;
+    padding: 7px 9px;
+    position: relative;
+  }
+  .guard .g-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: #c4b5fd;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 3px;
+  }
+  .guard .g-risk {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: #8b5cf6;
+  }
+  .guard .g-desc {
+    font-size: 9px;
+    color: #55556a;
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+  .guard.active { border-color: #8b5cf645; background: #8b5cf608; }
+
+  /* ── Orchestrator ── */
+  .orch {
+    background: linear-gradient(135deg, #131320, #18182e);
+    border: 1px solid #f7c94830;
+    border-radius: 14px;
+    padding: 22px 28px;
+    position: relative;
+  }
+  .orch::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #f7c948, #e8a025, #f7c948); border-radius: 14px 14px 0 0; }
+  .orch .lab { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #f7c948; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; }
+  .orch h2 { font-size: 18px; font-weight: 700; }
+  .orch .desc { color: #777790; font-size: 12px; margin-top: 4px; }
+  .orch .tags { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; padding: 3px 8px; border-radius: 12px; background: #ffffff08; border: 1px solid #ffffff12; color: #888; }
+  .tag.highlight { border-color: #f7c94840; color: #f7c948; }
+  .tag.sec { border-color: #8b5cf640; color: #a78bfa; }
+
+  /* Flow connector */
+  .flow { display: flex; justify-content: center; padding: 2px 0; }
+  .flow .pipe { width: 2px; height: 20px; background: linear-gradient(180deg, #f7c94850, #f7c94810); position: relative; }
+  .flow .pipe::after { content: '▾'; position: absolute; bottom: -8px; left: -3px; color: #f7c94850; font-size: 8px; }
+  .flow.sec .pipe { background: linear-gradient(180deg, #8b5cf650, #8b5cf610); }
+  .flow.sec .pipe::after { color: #8b5cf650; }
+
+  /* Loader box */
+  .loader {
+    background: #0c0c16;
+    border: 1px dashed #6dd5ed30;
+    border-radius: 12px;
+    padding: 16px 22px;
+  }
+  .loader .lab { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6dd5ed; text-transform: uppercase; letter-spacing: 2px; }
+  .loader .pipeline { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .loader .step { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6dd5eda0; padding: 4px 10px; border: 1px solid #6dd5ed20; border-radius: 8px; background: #6dd5ed08; }
+  .loader .step.sec { border-color: #8b5cf630; color: #a78bfaa0; background: #8b5cf608; }
+  .loader .arrow { color: #6dd5ed40; font-size: 10px; }
+
+  /* Agent grid */
+  .agents { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .agent {
+    background: #0f0f1a;
+    border: 1px solid #ffffff0c;
+    border-radius: 12px;
+    padding: 20px 16px;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .agent:hover { border-color: var(--c); transform: translateY(-1px); box-shadow: 0 6px 24px var(--g); }
+  .agent::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--c); border-radius: 12px 12px 0 0; }
+  .agent .num { font-family: 'JetBrains Mono', monospace; font-size: 42px; font-weight: 700; color: #ffffff05; position: absolute; right: 10px; top: 6px; }
+  .agent .icon { font-size: 20px; margin-bottom: 10px; }
+  .agent h3 { font-size: 14px; font-weight: 700; color: #f0f0f8; margin-bottom: 2px; }
+  .agent .role { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--c); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
+
+  .file-row { display: flex; gap: 4px; margin-bottom: 8px; }
+  .file { font-family: 'JetBrains Mono', monospace; font-size: 9px; padding: 2px 7px; border-radius: 5px; border: 1px solid #ffffff10; color: #888; background: #ffffff05; }
+  .file.skill { color: #6dd5ed; border-color: #6dd5ed25; }
+  .file.tools { color: #a78bfa; border-color: #a78bfa25; }
+
+  .tasks { list-style: none; margin-bottom: 12px; }
+  .tasks li { font-size: 11px; color: #777; padding: 2px 0 2px 12px; position: relative; }
+  .tasks li::before { content: '→'; position: absolute; left: 0; color: var(--c); font-size: 9px; }
+
+  .mcp-badge { font-family: 'JetBrains Mono', monospace; font-size: 8px; padding: 2px 6px; border-radius: 5px; background: var(--cb); color: var(--c); border: 1px solid var(--cd); display: inline-block; margin: 1px 2px; }
+
+  /* Per-agent runtime guards strip */
+  .agent-guards { margin-top: 10px; padding-top: 8px; border-top: 1px solid #ffffff06; }
+  .agent-guards .ag-lab { font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #8b5cf660; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+  .ag-badge { font-family: 'JetBrains Mono', monospace; font-size: 7.5px; padding: 1px 5px; border-radius: 4px; background: #8b5cf608; color: #a78bfa90; border: 1px solid #8b5cf620; display: inline-block; margin: 1px; }
+
+  .agent:nth-child(1) { --c: #4ecdc4; --g: #4ecdc410; --cb: #4ecdc408; --cd: #4ecdc425; }
+  .agent:nth-child(2) { --c: #ff6b6b; --g: #ff6b6b10; --cb: #ff6b6b08; --cd: #ff6b6b25; }
+  .agent:nth-child(3) { --c: #a78bfa; --g: #a78bfa10; --cb: #a78bfa08; --cd: #a78bfa25; }
+  .agent:nth-child(4) { --c: #fbbf24; --g: #fbbf2410; --cb: #fbbf2408; --cd: #fbbf2425; }
+
+  /* Bottom layers */
+  .layers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .layer {
+    background: #0a0a14;
+    border: 1px dashed #ffffff12;
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .layer .lab { font-family: 'JetBrains Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+  .layer.ollama .lab { color: #4ecdc4; }
+  .layer.mcp .lab { color: #c471ed; }
+  .layer .items { display: flex; flex-wrap: wrap; gap: 5px; }
+  .layer .item { font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 4px 10px; border-radius: 6px; background: #ffffff05; color: #999; border: 1px solid #ffffff08; }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 10px 0 0;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: #44445a;
+  }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  .footer { text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #333348; margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>BeeAI Multi-Agent System — Security Architecture</h1>
+  <p>beeai_security v1.0.0 · OWASP ASI Top 10 (2025) · OWASP LLM Top 10 (2025) · 12 Guards · 180 Tests</p>
+</div>
+
+<div class="arch">
+
+  <!-- User Input -->
+  <div class="user-input">
+    <div class="icon">👤</div>
+    <div>
+      <div class="label">User Request</div>
+      <div class="sub">raw untrusted input</div>
+    </div>
+  </div>
+
+  <div class="flow sec"><div class="pipe"></div></div>
+
+  <!-- PRE-ORCHESTRATOR SECURITY BAND -->
+  <div class="sec-band">
+    <div class="sec-header">
+      <div>
+        <div class="sec-lab">beeai_security — Input Layer</div>
+        <div class="sec-title">Pre-Orchestrator Guards</div>
+      </div>
+      <span class="owasp-badge">OWASP LLM01 / ASI01</span>
+    </div>
+    <div class="guards-grid" style="grid-template-columns: repeat(1,1fr);">
+      <div class="guard active">
+        <div class="g-name">PromptInjectionGuard</div>
+        <div class="g-risk">LLM01 / ASI01</div>
+        <div class="g-desc">17 injection patterns · base64 detection · DAN / jailbreak / role-hijack / delimiter injection</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow"><div class="pipe"></div></div>
+
+  <!-- Orchestrator -->
+  <div class="orch">
+    <div class="lab">Orchestrator</div>
+    <h2>main.py — Dynamic Router Agent</h2>
+    <div class="desc">Scans skills/ at startup → parses SKILL.md → builds RequirementAgents → routes via HandoffTool</div>
+    <div class="tags">
+      <span class="tag highlight">claude-sonnet-4-6</span>
+      <span class="tag">RequirementAgent</span>
+      <span class="tag">HandoffTool</span>
+      <span class="tag">ThinkTool @ step 1</span>
+      <span class="tag sec">_build_security_middleware()</span>
+    </div>
+  </div>
+
+  <div class="flow sec"><div class="pipe"></div></div>
+
+  <!-- ORCHESTRATOR-LEVEL SECURITY BAND -->
+  <div class="sec-band">
+    <div class="sec-header">
+      <div>
+        <div class="sec-lab">beeai_security — Orchestrator Layer</div>
+        <div class="sec-title">Multi-Agent Trust &amp; Resource Guards</div>
+      </div>
+      <span class="owasp-badge">ASI02 · ASI03 · ASI04 · ASI05</span>
+      <span class="owasp-badge">LLM06 · LLM10 · LLM07</span>
+    </div>
+    <div class="guards-grid" style="grid-template-columns: repeat(3,1fr);">
+      <div class="guard active">
+        <div class="g-name">HandoffTrustGuard</div>
+        <div class="g-risk">ASI02</div>
+        <div class="g-desc">Agent allowlist · payload validation · prevents routing to unregistered peers</div>
+      </div>
+      <div class="guard active">
+        <div class="g-name">HmacHandoffGuard</div>
+        <div class="g-risk">ASI02</div>
+        <div class="g-desc">HMAC-SHA256 signing · 30s timestamp window · nonce replay prevention</div>
+      </div>
+      <div class="guard active">
+        <div class="g-name">ExcessiveAgencyGuard</div>
+        <div class="g-risk">LLM06 / ASI03</div>
+        <div class="g-desc">Explicit tool allowlist · max 20 calls/run · max depth 5 nesting levels</div>
+      </div>
+      <div class="guard active">
+        <div class="g-name">HumanApprovalGuard</div>
+        <div class="g-risk">ASI04</div>
+        <div class="g-desc">Suspends irreversible tools · pluggable callback · 60s approval window</div>
+      </div>
+      <div class="guard active">
+        <div class="g-name">ToolTimeoutGuard</div>
+        <div class="g-risk">ASI05</div>
+        <div class="g-desc">Per-tool timeout · bulkhead: TimeoutError → structured message, not crash</div>
+      </div>
+      <div class="guard active">
+        <div class="g-name">TokenBudgetGuard</div>
+        <div class="g-risk">LLM10 / ASI10</div>
+        <div class="g-desc">100K session cap · 8K per-call cap · exact or heuristic counting</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow sec"><div class="pipe"></div></div>
+
+  <!-- Loader box -->
+  <div class="loader">
+    <div class="lab">core/skill_loader.py — Dynamic Skill Loading Pipeline</div>
+    <div class="pipeline">
+      <span class="step">discover_skills()</span>
+      <span class="arrow">→</span>
+      <span class="step sec">SkillIntegrityGuard.verify()</span>
+      <span class="arrow">→</span>
+      <span class="step">parse_skill_md()</span>
+      <span class="arrow">→</span>
+      <span class="step">load_tools_from_skill()</span>
+      <span class="arrow">→</span>
+      <span class="step">create_lazy_mcp_tools()</span>
+      <span class="arrow">→</span>
+      <span class="step">RequirementAgent</span>
+    </div>
+  </div>
+
+  <div class="flow sec"><div class="pipe"></div></div>
+
+  <!-- SKILL-LEVEL SECURITY BAND -->
+  <div class="sec-band">
+    <div class="sec-header">
+      <div>
+        <div class="sec-lab">beeai_security — Skill Execution Layer</div>
+        <div class="sec-title">Per-Skill Runtime Guards</div>
+      </div>
+      <span class="owasp-badge">ASI06 · ASI07 · ASI08 · ASI09 · LLM07</span>
+    </div>
+    <div class="guards-grid" style="grid-template-columns: repeat(5,1fr);">
+      <div class="guard active">
+        <div class="g-name">SkillIntegrityGuard</div>
+        <div class="g-risk">ASI06</div>
+        <div class="g-desc">SHA-256 checksums · skills/.integrity/checksums.json · startup, not middleware</div>
+      </div>
+      <div class="guard active">
+        <div class="g-name">MemoryGuard</div>
+        <div class="g-risk">ASI07</div>
+        <div class="g-desc">Injection check on writes · 10K length cap · provenance tagging</div>
+      </div>
+      <div class="guard active">
+        <div class="g-name">GoalDriftGuard</div>
+        <div class="g-risk">ASI08</div>
+        <div class="g-desc">Jaccard similarity heuristic · every 3 calls · no LLM-as-judge</div>
+      </div>
+      <div class="guard active">
+        <div class="g-name">AgentIdentityGuard</div>
+        <div class="g-risk">ASI09</div>
+        <div class="g-desc">Per-skill scoped keys · BEEAI_API_KEY_&lt;AGENT&gt; · blocks shared global key</div>
+      </div>
+      <div class="guard active">
+        <div class="g-name">SystemPromptLeakageGuard</div>
+        <div class="g-risk">LLM07</div>
+        <div class="g-desc">Regex redaction on output · protects system prompt fragments</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow"><div class="pipe"></div></div>
+
+  <!-- Agent grid -->
+  <div class="agents">
+
+    <div class="agent">
+      <div class="num">01</div>
+      <div class="icon">🔍</div>
+      <h3>Research Agent</h3>
+      <div class="role">Knowledge Retrieval</div>
+      <div class="file-row">
+        <span class="file skill">SKILL.md</span>
+        <span class="file tools">tools.py</span>
+      </div>
+      <ul class="tasks">
+        <li>Web search &amp; summarization</li>
+        <li>Document fact extraction</li>
+        <li>Claim verification</li>
+      </ul>
+      <span class="mcp-badge">Brave Search MCP</span>
+      <div class="agent-guards">
+        <div class="ag-lab">Legacy Guardrails</div>
+        <span class="ag-badge">InputGuard</span>
+        <span class="ag-badge">OutputGuard + PII</span>
+        <span class="ag-badge">max_tools=15</span>
+      </div>
+    </div>
+
+    <div class="agent">
+      <div class="num">02</div>
+      <div class="icon">💬</div>
+      <h3>Comms Agent</h3>
+      <div class="role">Communication Hub</div>
+      <div class="file-row">
+        <span class="file skill">SKILL.md</span>
+        <span class="file tools">tools.py</span>
+      </div>
+      <ul class="tasks">
+        <li>Email drafting &amp; sending</li>
+        <li>Slack messaging</li>
+        <li>Calendar scheduling</li>
+      </ul>
+      <span class="mcp-badge">Gmail MCP</span>
+      <span class="mcp-badge">GCal MCP</span>
+      <div class="agent-guards">
+        <div class="ag-lab">Legacy Guardrails</div>
+        <span class="ag-badge">InputGuard</span>
+        <span class="ag-badge">confirm_action</span>
+        <span class="ag-badge">max_tools=10</span>
+      </div>
+    </div>
+
+    <div class="agent">
+      <div class="num">03</div>
+      <div class="icon">⚙️</div>
+      <h3>DevOps Agent</h3>
+      <div class="role">Infrastructure Ops</div>
+      <div class="file-row">
+        <span class="file skill">SKILL.md</span>
+        <span class="file tools">tools.py</span>
+      </div>
+      <ul class="tasks">
+        <li>CloudFormation generation</li>
+        <li>AWS cost analysis</li>
+        <li>Deployment planning</li>
+      </ul>
+      <span class="mcp-badge">AWS IAC MCP</span>
+      <div class="agent-guards">
+        <div class="ag-lab">Legacy Guardrails</div>
+        <span class="ag-badge">InputGuard</span>
+        <span class="ag-badge">confirm_action</span>
+        <span class="ag-badge">max_tools=15</span>
+      </div>
+    </div>
+
+    <div class="agent">
+      <div class="num">04</div>
+      <div class="icon">📊</div>
+      <h3>Analyst Agent</h3>
+      <div class="role">Data &amp; Reporting</div>
+      <div class="file-row">
+        <span class="file skill">SKILL.md</span>
+        <span class="file tools">tools.py</span>
+      </div>
+      <ul class="tasks">
+        <li>Ticket classification (JSON)</li>
+        <li>Report generation</li>
+        <li>Trend analysis</li>
+      </ul>
+      <span class="mcp-badge">Filesystem MCP</span>
+      <div class="agent-guards">
+        <div class="ag-lab">Legacy Guardrails</div>
+        <span class="ag-badge">OutputGuard + PII</span>
+        <span class="ag-badge">max_tools=12</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="flow"><div class="pipe"></div></div>
+
+  <div class="layers">
+    <div class="layer ollama">
+      <div class="lab">LLM Inference — Ollama (Local)</div>
+      <div class="items">
+        <span class="item">granite3.3:8b</span>
+        <span class="item">granite4:micro</span>
+        <span class="item">llama3.3</span>
+        <span class="item">↔ anthropic:claude-sonnet-4-6</span>
+        <span class="item">↔ openai:gpt-4o</span>
+      </div>
+    </div>
+    <div class="layer mcp">
+      <div class="lab">MCP Servers (Optional)</div>
+      <div class="items">
+        <span class="item">Brave Search</span>
+        <span class="item">Gmail</span>
+        <span class="item">Google Calendar</span>
+        <span class="item">Slack</span>
+        <span class="item">AWS IAC</span>
+        <span class="item">Filesystem</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#8b5cf6;"></div>
+      beeai_security middleware (12 guards, OWASP ASI/LLM Top 10)
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#f7c948;"></div>
+      BeeAI orchestrator / agents
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#6dd5ed;"></div>
+      core/skill_loader.py pipeline
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#444460;"></div>
+      legacy guardrails (core/guardrails.py)
+    </div>
+  </div>
+
+  <div class="footer">
+    beeai_security v1.0.0 · 89 guard tests · 91 legacy tests · stdlib only (no new deps)
+  </div>
+
+</div>
+</body>
+</html>

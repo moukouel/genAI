@@ -1,0 +1,38 @@
+{
+  "skill_name": "database-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a SQL query to find the top 10 customers by total order value in the last 90 days. Tables: customers(id, name, email), orders(id, customer_id, total, created_at)",
+      "expected_output": "SQL query with JOIN, GROUP BY, ORDER BY, and date filter",
+      "expectations": [
+        "Query joins customers and orders tables",
+        "Query includes a date filter for 90 days",
+        "Query uses GROUP BY and ORDER BY",
+        "Query limits to 10 results"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Analyze this schema: CREATE TABLE users (id INT, name TEXT, email TEXT, phone TEXT, address TEXT, notes TEXT); CREATE TABLE orders (id INT, user INT, amount TEXT, date TEXT);",
+      "expected_output": "Schema issues identified with recommendations",
+      "expectations": [
+        "Identifies missing primary key constraints",
+        "Identifies amount should be numeric not TEXT",
+        "Identifies date should be a date type not TEXT",
+        "Identifies missing foreign key on orders.user"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Plan a zero-downtime migration to add a 'status' enum column (active/inactive/suspended) to a users table with 10 million rows, defaulting to 'active'",
+      "expected_output": "Step-by-step migration with rollback",
+      "expectations": [
+        "Plan accounts for table size (10M rows)",
+        "Plan includes adding column as nullable first",
+        "Plan includes backfill step",
+        "Plan includes rollback script"
+      ]
+    }
+  ]
+}

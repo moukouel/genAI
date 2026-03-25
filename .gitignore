@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+
+# Environment
+.env
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Eval output
+eval_output/
+
+# Docker volumes
+phoenix-data/
+ollama-data/
+
+# Pytest
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Personal documents
+*.docx
+*.doc
+.~lock.*
+
+# Claude Code settings
+.claude/

@@ -1,0 +1,39 @@
+{
+  "skill_name": "analyst-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Classify this support ticket: 'I have been charged twice for my Pro subscription this month. Please refund the duplicate charge. Order #12345.'",
+      "expected_output": "JSON classification with category, priority, sentiment",
+      "expectations": [
+        "Response includes JSON or structured output",
+        "Category is billing or similar",
+        "Priority is P2 or higher (financial impact)",
+        "Sentiment is negative",
+        "Key entities include order number #12345"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Analyze the trend in these weekly active users: 1200, 1350, 1280, 1400, 1520, 1480, 1650, 1720",
+      "expected_output": "Trend analysis with direction, anomalies, and forecast",
+      "expectations": [
+        "Response identifies an upward trend",
+        "Response notes the dip at week 3 (1280) as potential anomaly",
+        "Response provides a forecast for next period(s)",
+        "Response includes actionable recommendation"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Generate an executive report titled 'Q3 Platform Health' covering: 99.7% uptime, 45ms p95 latency, 12% error rate reduction, 3 major incidents",
+      "expected_output": "Executive report with key metrics and insights",
+      "expectations": [
+        "Report has the title Q3 Platform Health",
+        "Report includes all 4 metrics",
+        "Report has an executive summary section",
+        "Report includes recommendations"
+      ]
+    }
+  ]
+}

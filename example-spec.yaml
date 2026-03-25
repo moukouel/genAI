@@ -1,0 +1,65 @@
+# Example spec for the scaffold generator.
+# Run: python skills/scaffold-generator/scripts/generate.py --spec example-spec.yaml --output ./out
+
+project_name: "devops-pipeline-agents"
+llm_model: "ollama:granite3.3:8b"
+
+agents:
+  - name: "coder-agent"
+    role: "Software Engineer"
+    description: "Writes, reviews, and refactors code based on specifications"
+    custom_tools:
+      - name: "write_code"
+        description: "Generate code from a specification"
+        parameters:
+          - name: "spec"
+            type: "str"
+            description: "Code specification or requirements"
+          - name: "language"
+            type: "str"
+            description: "Programming language (python, typescript, etc.)"
+      - name: "review_code"
+        description: "Review code for bugs, style, and best practices"
+        parameters:
+          - name: "code"
+            type: "str"
+            description: "Code to review"
+    mcp_servers:
+      - name: "GitHub"
+        transport: "stdio"
+        command: "npx -y @modelcontextprotocol/server-github"
+        env_var: "GITHUB_TOKEN"
+
+  - name: "reviewer-agent"
+    role: "Code Reviewer"
+    description: "Reviews pull requests, checks code quality, and suggests improvements"
+    custom_tools:
+      - name: "check_style"
+        description: "Check code against style guidelines"
+        parameters:
+          - name: "code"
+            type: "str"
+            description: "Code to check"
+    mcp_servers: []
+
+  - name: "pm-agent"
+    role: "Project Manager"
+    description: "Manages tickets, tracks progress, and coordinates team communication"
+    custom_tools:
+      - name: "create_ticket"
+        description: "Create a new project ticket"
+        parameters:
+          - name: "title"
+            type: "str"
+            description: "Ticket title"
+          - name: "description"
+            type: "str"
+            description: "Ticket description"
+          - name: "priority"
+            type: "str"
+            description: "Priority level (P1-P4)"
+    mcp_servers:
+      - name: "Slack"
+        transport: "streamable-http"
+        url: "https://slack-mcp-server.example.com/mcp"
+        env_var: "SLACK_MCP_URL"

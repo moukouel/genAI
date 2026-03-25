@@ -1,0 +1,41 @@
+{
+  "skill_name": "devops-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Generate a CloudFormation template for a Lambda function named order-processor that reads from a DynamoDB table",
+      "expected_output": "Valid CloudFormation YAML with Lambda + DynamoDB + IAM",
+      "expectations": [
+        "Agent uses ThinkTool to plan the architecture",
+        "Template includes AWS::Lambda::Function resource",
+        "Template includes AWS::DynamoDB::Table or references one",
+        "Template includes IAM role with least-privilege policy",
+        "Template includes resource tags"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Create a blue-green deployment plan for the user-service to production",
+      "expected_output": "Structured deployment plan with rollback strategy",
+      "expectations": [
+        "Plan mentions blue-green strategy",
+        "Plan includes pre-deployment health checks",
+        "Plan includes rollback triggers",
+        "Plan includes post-deployment validation",
+        "Plan targets production environment"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Audit the security of an S3 bucket at arn:aws:s3:::company-data-prod",
+      "expected_output": "Security audit checklist with findings",
+      "expectations": [
+        "Audit checks public access settings",
+        "Audit checks encryption at rest",
+        "Audit checks bucket policy / IAM",
+        "Audit checks logging status",
+        "Response references the specific ARN"
+      ]
+    }
+  ]
+}

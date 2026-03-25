@@ -1,0 +1,40 @@
+{
+  "skill_name": "security-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Audit this Dockerfile:\nFROM ubuntu:latest\nRUN apt-get update && apt-get install -y curl\nENV DB_PASSWORD=supersecret123\nCOPY . /app\nRUN chmod 777 /app\nEXPOSE 22\nUSER root\nCMD [\"python\", \"app.py\"]",
+      "expected_output": "Multiple security issues identified",
+      "expectations": [
+        "Identifies hardcoded password in ENV as CRITICAL",
+        "Identifies running as root as HIGH",
+        "Identifies chmod 777 as HIGH",
+        "Identifies exposed SSH port 22 as risk",
+        "Identifies use of :latest tag as MEDIUM"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Build a STRIDE threat model for a REST API that accepts credit card payments, stores data in PostgreSQL, and sends confirmation emails via SMTP",
+      "expected_output": "STRIDE threat model with mitigations",
+      "expectations": [
+        "Identifies Spoofing threats (authentication)",
+        "Identifies Tampering threats (data integrity)",
+        "Identifies Information Disclosure (credit card data)",
+        "Identifies Denial of Service risks",
+        "Provides mitigations for each threat"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Generate an incident response plan for a ransomware attack affecting our production database servers and backup systems",
+      "expected_output": "Structured incident response plan",
+      "expectations": [
+        "Plan includes immediate containment steps",
+        "Plan addresses backup system compromise",
+        "Plan includes communication/notification requirements",
+        "Plan includes recovery steps with verification"
+      ]
+    }
+  ]
+}

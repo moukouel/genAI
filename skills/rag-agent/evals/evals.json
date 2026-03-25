@@ -1,0 +1,39 @@
+{
+  "skill_name": "rag-agent",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Summarize this text in 3 bullet points: 'The company reported Q3 revenue of $4.2B, up 12% YoY. Operating margin improved to 28% from 24%. The board approved a $500M share buyback program. Employee headcount grew 8% to 15,000. International revenue now represents 45% of total, up from 38% last year.'",
+      "expected_output": "3 bullet point summary covering key financial metrics",
+      "expectations": [
+        "Summary mentions revenue ($4.2B or 12% growth)",
+        "Summary mentions margin improvement",
+        "Summary mentions buyback or headcount or international growth",
+        "Output is exactly 3 bullet points"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Extract structured data from: 'Invoice #INV-2024-0892 from Acme Corp dated March 15, 2024. Total: $12,450.00. Due: April 14, 2024. Items: 50x Widget A at $149.00, 25x Widget B at $198.00.' Fields: invoice_number, vendor, date, total, due_date, items",
+      "expected_output": "JSON with all fields extracted",
+      "expectations": [
+        "Extracts invoice number INV-2024-0892",
+        "Extracts vendor Acme Corp",
+        "Extracts total $12,450.00",
+        "Extracts both line items with quantities and prices",
+        "Output is structured JSON format"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Compare: Doc A says 'The project deadline is June 30 with a budget of $200K and 5 team members'. Doc B says 'The project deadline is July 15 with a budget of $250K and 5 team members plus 2 contractors'. What changed?",
+      "expected_output": "Identified differences between the two descriptions",
+      "expectations": [
+        "Identifies deadline change (June 30 → July 15)",
+        "Identifies budget change ($200K → $250K)",
+        "Identifies team change (added 2 contractors)",
+        "Notes what stayed the same (5 team members)"
+      ]
+    }
+  ]
+}
