@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "banking-agent-contract-layer"
+version = "2.0.0"
+description = "AAIP v4.0 — Agent-to-Agent Identity Propagation SDK"
+requires-python = ">=3.11"
+dependencies = [
+    "cryptography>=42.0",
+    "redis>=5.0",
+]
+
+[project.optional-dependencies]
+vault = ["hvac>=2.0"]
+spiffe = ["spiffe>=0.1"]
+test = ["pytest>=8.0", "fakeredis>=2.20"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["aaip_sdk*"]
+
+[tool.setuptools.package-data]
+aaip_sdk = ["py.typed"]
